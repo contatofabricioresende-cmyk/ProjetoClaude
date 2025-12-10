@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria Comercial - Aumente suas Vendas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Como Funciona */
+        .como-funciona {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #2c3e50;
+        }
+
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .passo {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .passo:hover {
+            transform: translateY(-10px);
+        }
+
+        .passo-numero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .passo h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .passo p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        /* Benefícios */
+        .beneficios {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .beneficio {
+            padding: 40px 30px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .beneficio:hover {
+            transform: scale(1.05);
+        }
+
+        .beneficio-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .beneficio h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .beneficio p {
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        /* Depoimentos */
+        .depoimentos {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .depoimento {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+        }
+
+        .depoimento-texto {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .depoimento-autor {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .depoimento-cargo {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-final p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-final h2 {
+                font-size: 2rem;
+            }
+
+            .cta-final p {
+                font-size: 1.1rem;
+            }
+
+            .passos,
+            .beneficios-grid,
+            .depoimentos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .btn-whatsapp,
+            .btn-cta {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transforme Suas Vendas em Resultados Reais</h1>
+            <p>Consultoria especializada para pequenas empresas que desejam crescer de forma consistente e lucrativa</p>
+            <a href="https://wa.me/5500000000000" class="btn-whatsapp">Falar com Especialista</a>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section class="como-funciona">
+        <div class="container">
+            <h2 class="section-title">Como Funciona</h2>
+            <div class="passos">
+                <div class="passo">
+                    <div class="passo-numero">1</div>
+                    <h3>Diagnóstico Completo</h3>
+                    <p>Analisamos sua operação comercial atual, identificando gargalos e oportunidades de crescimento imediato.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">2</div>
+                    <h3>Estratégia Personalizada</h3>
+                    <p>Criamos um plano de ação sob medida para o seu negócio, com metas claras e ações práticas.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">3</div>
+                    <h3>Implementação e Resultados</h3>
+                    <p>Acompanhamos a execução das estratégias e ajustamos o caminho até você alcançar seus objetivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="beneficios">
+        <div class="container">
+            <h2 class="section-title">Benefícios Comprovados</h2>
+            <div class="beneficios-grid">
+                <div class="beneficio">
+                    <div class="beneficio-icon">📈</div>
+                    <h3>Aumento de Vendas</h3>
+                    <p>Processos otimizados e estratégias eficazes que geram crescimento sustentável em faturamento.</p>
+                </div>
+                <div class="beneficio">
+                    <div class="beneficio-icon">🎯</div>
+                    <h3>Foco e Direção</h3>
+                    <p>Tenha clareza total sobre onde investir energia e recursos para maximizar resultados.</p>
+                </div>
+                <div class="beneficio">
+                    <div class="beneficio-icon">💰</div>
+                    <h3>Lucratividade Real</h3>
+                    <p>Não basta vender mais, é preciso vender melhor. Aumente suas margens e rentabilidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="depoimentos">
+        <div class="container">
+            <h2 class="section-title">O Que Nossos Clientes Dizem</h2>
+            <div class="depoimentos-grid">
+                <div class="depoimento">
+                    <p class="depoimento-texto">"Em 6 meses aumentamos nosso faturamento em 40%. A consultoria nos ajudou a estruturar processos que nem sabíamos que precisávamos."</p>
+                    <p class="depoimento-autor">Maria Silva</p>
+                    <p class="depoimento-cargo">Proprietária - Boutique Elegance</p>
+                </div>
+                <div class="depoimento">
+                    <p class="depoimento-texto">"Finalmente consegui escalar meu negócio sem perder qualidade. As estratégias são práticas e funcionam de verdade."</p>
+                    <p class="depoimento-autor">João Santos</p>
+                    <p class="depoimento-cargo">CEO - TechSolutions</p>
+                </div>
+                <div class="depoimento">
+                    <p class="depoimento-texto">"O melhor investimento que fiz na minha empresa. Resultados rápidos e equipe sempre disponível para ajudar."</p>
+                    <p class="depoimento-autor">Ana Costa</p>
+                    <p class="depoimento-cargo">Diretora - Café & Sabor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <div class="container">
+            <h2>Agende Seu Diagnóstico Estratégico Gratuito</h2>
+            <p>Descubra exatamente o que está impedindo seu negócio de crescer e receba um plano personalizado sem compromisso</p>
+            <a href="https://wa.me/5500000000000" class="btn-cta">Quero Meu Diagnóstico Grátis</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Consultoria Comercial. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
